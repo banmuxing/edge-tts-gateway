@@ -1,0 +1,18 @@
+services:
+  edge-tts-gateway:
+    image: ghcr.io/YOUR_GITHUB_USERNAME/edge-tts-gateway:latest
+    container_name: edge-tts-gateway
+    restart: unless-stopped
+    ports:
+      - "3978:3978"
+    environment:
+      TZ: Asia/Shanghai
+      DEFAULT_VOICE: zh-CN-XiaoxiaoNeural
+      DEFAULT_RATE: +0%
+      DEFAULT_PITCH: +0Hz
+      DEFAULT_VOLUME: +0%
+      # 建议设置 API_KEY；留空则不启用 API 鉴权。
+      API_KEY: ""
+      ALLOW_ORIGINS: "*"
+    volumes:
+      - ./data:/app/data
